@@ -1,0 +1,178 @@
+{
+  "project": "OpsWatch",
+  "scope": "Local process failure/recovery lab; synthetic service only.",
+  "checks": 13,
+  "incidents": 2,
+  "open_incidents": 0,
+  "event_sequence": [
+    "OPENED",
+    "RESOLVED",
+    "OPENED",
+    "ESCALATED",
+    "RESOLVED"
+  ],
+  "phases": [
+    {
+      "phase": "healthy-baseline",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 6.128,
+          "http_status": 200,
+          "reason": "health check passed"
+        },
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 2.154,
+          "http_status": 200,
+          "reason": "health check passed"
+        }
+      ],
+      "events": []
+    },
+    {
+      "phase": "process-stopped",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "DOWN",
+          "latency_ms": 1.166,
+          "http_status": null,
+          "reason": "connection, timeout or TLS failure"
+        },
+        {
+          "target": "demo-service",
+          "status": "DOWN",
+          "latency_ms": 1.288,
+          "http_status": null,
+          "reason": "connection, timeout or TLS failure"
+        },
+        {
+          "target": "demo-service",
+          "status": "DOWN",
+          "latency_ms": 0.989,
+          "http_status": null,
+          "reason": "connection, timeout or TLS failure"
+        }
+      ],
+      "events": [
+        {
+          "incident_id": 1,
+          "occurred_at": "2026-12-07T18:04:54.795+00:00",
+          "kind": "OPENED",
+          "details": "P1: connection, timeout or TLS failure"
+        }
+      ]
+    },
+    {
+      "phase": "process-restarted",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 3.341,
+          "http_status": 200,
+          "reason": "health check passed"
+        },
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 1.832,
+          "http_status": 200,
+          "reason": "health check passed"
+        }
+      ],
+      "events": [
+        {
+          "incident_id": 1,
+          "occurred_at": "2026-12-07T18:04:54.885+00:00",
+          "kind": "RESOLVED",
+          "details": "Consecutive healthy checks reached recovery threshold."
+        }
+      ]
+    },
+    {
+      "phase": "latency-injected",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "DEGRADED",
+          "latency_ms": 353.091,
+          "http_status": 200,
+          "reason": "response exceeded latency threshold"
+        },
+        {
+          "target": "demo-service",
+          "status": "DEGRADED",
+          "latency_ms": 353.215,
+          "http_status": 200,
+          "reason": "response exceeded latency threshold"
+        }
+      ],
+      "events": [
+        {
+          "incident_id": 2,
+          "occurred_at": "2026-12-07T18:04:55.709+00:00",
+          "kind": "OPENED",
+          "details": "P2: response exceeded latency threshold"
+        }
+      ]
+    },
+    {
+      "phase": "http-503-injected",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "DOWN",
+          "latency_ms": 2.452,
+          "http_status": 503,
+          "reason": "HTTP 503"
+        },
+        {
+          "target": "demo-service",
+          "status": "DOWN",
+          "latency_ms": 2.604,
+          "http_status": 503,
+          "reason": "HTTP 503"
+        }
+      ],
+      "events": [
+        {
+          "incident_id": 2,
+          "occurred_at": "2026-12-07T18:04:55.775+00:00",
+          "kind": "ESCALATED",
+          "details": "P2 to P1: HTTP 503"
+        }
+      ]
+    },
+    {
+      "phase": "final-recovery",
+      "checks": [
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 2.691,
+          "http_status": 200,
+          "reason": "health check passed"
+        },
+        {
+          "target": "demo-service",
+          "status": "UP",
+          "latency_ms": 1.897,
+          "http_status": 200,
+          "reason": "health check passed"
+        }
+      ],
+      "events": [
+        {
+          "incident_id": 2,
+          "occurred_at": "2026-12-07T18:04:55.901+00:00",
+          "kind": "RESOLVED",
+          "details": "Consecutive healthy checks reached recovery threshold."
+        }
+      ]
+    }
+  ]
+}

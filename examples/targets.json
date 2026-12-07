@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "name": "demo-service",
+      "url": "http://127.0.0.1:8080/health",
+      "timeout": 1.0,
+      "slow_ms": 250.0
+    }
+  ]
+}
