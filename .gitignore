@@ -1,10 +1,9 @@
-.venv/
 __pycache__/
 *.py[cod]
+.venv/
+*.sqlite*
+demo-out*/
+reports/
 .env
-.DS_Store
-reports/local*/
-reports/ci-smoke/
-build/
-dist/
-*.egg-info/
+.env.*
+!.env.example
